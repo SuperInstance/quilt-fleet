@@ -19,12 +19,11 @@
 import type { CellTransport } from './subscription';
 import type { QuorumTransport } from './quorum';
 import type { MigrationTransport } from './migration';
-import type { CellRef, Instance } from './types';
+import type { CellRef } from './types';
+import type { Instance } from './registry';
 
-async function* emptyAsync(): AsyncGenerator<never> {
-  // never yields; never returns; the AsyncIterable<...> type is
-  // structural so this is a valid empty stream.
-  if (false) yield undefined;
+async function* emptyAsync(): AsyncGenerator<{ value: unknown; version: number }> {
+  // no yield: an empty stream.
 }
 
 export class NoopCellTransport implements CellTransport {

@@ -54,7 +54,7 @@ export const mqttTransport: TransportAdapter = {
       cleanup();
     }
 
-    const it: AsyncIterable<{ value: unknown; version: number }> & { close(): void } = {
+    const it: AsyncIterableIterator<{ value: unknown; version: number }> & { close(): void } = {
       [Symbol.asyncIterator]() { return this; },
       async next() {
         if (closed && queue.length === 0) return { value: undefined as any, done: true };
@@ -108,7 +108,7 @@ export const mqttTransport: TransportAdapter = {
               `quilt/${instance.name}/${sheet}/${cell}/set`,
               JSON.stringify({ value, version }),
               { qos: 1 },
-              (err: Error | null) => {
+              (err?: Error) => {
                 clearTimeout(t);
                 try { client.end(true); } catch { /* ignore */ }
                 resolve(!err);

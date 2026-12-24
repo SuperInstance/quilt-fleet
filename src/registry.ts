@@ -100,6 +100,8 @@ export interface RegisterInput {
   region?: Region;
   zone?: string;
   labels?: Record<string, string>;
+  status?: Instance['status'];
+  load?: number;
 }
 
 /* ─── query shape ──────────────────────────────────────────────────────── */

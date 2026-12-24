@@ -59,7 +59,7 @@ export const wsTransport: TransportAdapter = {
       cleanup();
     }
 
-    const it: AsyncIterable<{ value: unknown; version: number }> & { close(): void } = {
+    const it: AsyncIterableIterator<{ value: unknown; version: number }> & { close(): void } = {
       [Symbol.asyncIterator]() { return this; },
       async next() {
         if (closed && queue.length === 0) {

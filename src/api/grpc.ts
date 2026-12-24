@@ -20,6 +20,7 @@
  */
 
 import type { FleetManager } from '../fleet';
+import type { SubscriptionEvent } from '../subscription';
 import { parseQuiltUri } from '../types';
 
 /* The proto is loaded at runtime from a path the user supplies, or
@@ -166,15 +167,21 @@ export function createGrpcServer(fleet: FleetManager, opts: { protoPath?: string
       const req = call.request;
       parseQuiltUri(req.uri); // validate
       this.fleet.subscribe(req.uri).then(sub => {
-        sub.on('update', (u) => {
+        // `sub` is a plain record; updates are emitted by the manager.
+        const onUpdate = (u: SubscriptionEvent) => {
+          if (u.uri !== sub.uri) return;
           call.write({
             uri:        u.uri,
             value_json: JSON.stringify(u.value),
             version:    u.version,
             ts_ms:      u.ts,
           });
+        };
+        this.fleet.subscriptions.on('update', onUpdate);
+        call.on('cancelled', () => {
+          this.fleet.subscriptions.off('update', onUpdate);
+          this.fleet.subscriptions.unsubscribe(sub.id);
         });
-        call.on('cancelled', () => this.fleet.subscriptions.unsubscribe(sub.id));
       }).catch((e) => {
         call.emit('error', { code: 13, message: (e as Error).message }); // INTERNAL
       });
