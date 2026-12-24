@@ -96,7 +96,7 @@ export class SubscriptionManager extends EventEmitter<SubscriptionEvents> {
         if (sub.instanceId !== inst.id || sub.cancelled) continue;
         const next = this.router!.pick(sub.ref);
         if (!next || next.id === sub.instanceId) {
-          this.emit('error', new Error(`subscription ${sub.id} has no replacement after ${inst.name} left`));
+          this.emit('error', sub.id, new Error(`subscription ${sub.id} has no replacement after ${inst.name} left`));
           continue;
         }
         sub.instanceId = next.id;

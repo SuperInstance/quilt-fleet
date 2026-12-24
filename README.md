@@ -99,26 +99,28 @@ to route requests to the closest, freshest copy.
 
 ## ✦ Quick start
 
+`@quilt/fleet` is not on npm. From a clone:
+
 ```bash
-# 1. Install
-npm install @quilt/fleet
+git clone https://github.com/SuperInstance/quilt-fleet.git
+cd quilt-fleet
+npm ci
+npm test          # 148 tests
+npm run build     # writes dist/, but exits with type errors (see below)
 
-# 2. Initialize a fleet config
-quilt-fleet init --config fleet.yaml
-
-# 3. Register three instances
-quilt-fleet add quilt://living-room@esp32.local
-quilt-fleet add quilt://kitchen@jetson.local:4040
-quilt-fleet add quilt://primary@server.internal:7070
-
-# 4. Subscribe a cloudflare worker to a sensor cell
-quilt-fleet subscribe quilt://living-room/temperature#ambient --to cf-edge
-
-# 5. Watch propagation
-quilt-fleet watch quilt://living-room/temperature#ambient
+node dist/cli.js --help
+node dist/cli.js init --out=fleet.yaml
+node dist/cli.js add quilt://kitchen@http://jetson.local:4040
 ```
 
-Programmatic API:
+Where the CLI stands: the form is `quilt://name@url`, and the URL needs a
+scheme. The registry lives in memory, so a later `list` in a new process does
+not show what `add` registered. There is no `watch` command yet.
+
+`npm run typecheck` fails at present (TypeScript 7 rejects a setting in
+`tsconfig.json`, and there are further type errors behind it), so CI is red.
+
+Programmatic API (the design; this snippet is not run by any test, and `@quilt/fleet` resolves only from your own build):
 
 ```typescript
 import { FleetManager, Tier, Discovery } from '@quilt/fleet';

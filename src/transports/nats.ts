@@ -32,14 +32,14 @@ export const natsTransport: TransportAdapter = {
 
     (async () => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
         const nats = require('nats') as typeof import('nats');
+        const codec = nats.StringCodec();
         nc = await nats.connect({ servers: instance.endpoint, timeout: 1_500 });
         sub = nc.subscribe(subj);
         for await (const msg of sub) {
           if (closed) break;
           try {
-            const m = JSON.parse(nats.decode(msg.data));
+            const m = JSON.parse(codec.decode(msg.data));
             const ev = { value: m.value, version: m.version ?? 0 };
             const w = waiters.shift();
             if (w) w({ value: ev, done: false });
@@ -51,7 +51,7 @@ export const natsTransport: TransportAdapter = {
       }
     })();
 
-    const it: AsyncIterable<{ value: unknown; version: number }> & { close(): void } = {
+    const it: AsyncIterableIterator<{ value: unknown; version: number }> & { close(): void } = {
       [Symbol.asyncIterator]() { return this; },
       async next() {
         if (closed && queue.length === 0) return { value: undefined as any, done: true };
@@ -65,12 +65,12 @@ export const natsTransport: TransportAdapter = {
 
   async read(instance, sheet, cell) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const nats = require('nats') as typeof import('nats');
+      const codec = nats.StringCodec();
       const nc = await nats.connect({ servers: instance.endpoint, timeout: 1_000 });
       try {
         const m = await nc.request(`quilt.${instance.name}.${sheet}.${cell}.get`, undefined, { timeout: 1_000 });
-        const body = JSON.parse(nats.decode(m.data));
+        const body = JSON.parse(codec.decode(m.data));
         return { value: body.value, version: body.version ?? 0 };
       } finally {
         try { await nc.close(); } catch { /* ignore */ }
@@ -82,13 +82,13 @@ export const natsTransport: TransportAdapter = {
 
   async write(instance, sheet, cell, value, version) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const nats = require('nats') as typeof import('nats');
+      const codec = nats.StringCodec();
       const nc = await nats.connect({ servers: instance.endpoint, timeout: 1_000 });
       try {
         nc.publish(
           `quilt.${instance.name}.${sheet}.${cell}.set`,
-          nats.encode(JSON.stringify({ value, version })),
+          codec.encode(JSON.stringify({ value, version })),
         );
         await nc.flush();
         return true;

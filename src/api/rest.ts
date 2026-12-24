@@ -122,7 +122,6 @@ export function createRestApp(fleet: FleetManager, opts: RestOptions = {}): expr
   if (opts.listen) {
     const port = opts.port ?? 8080;
     app.listen(port, () => {
-      // eslint-disable-next-line no-console
       console.log(`quilt-fleet REST listening on :${port}${prefix}`);
     });
   }

@@ -98,7 +98,7 @@ export interface CellRef {
 /** Parse a `quilt://` URI into a {@link CellRef}. */
 export function parseQuiltUri(uri: string): CellRef {
   // quilt://[instance]/[sheet]#[cell]
-  const m = /^quilt:\/\/([^\/]+)\/([^#]+)#(.+)$/.exec(uri);
+  const m = /^quilt:\/\/([^/]+)\/([^#]+)#(.+)$/.exec(uri);
   if (!m) {
     throw new Error(`invalid quilt URI: ${uri}`);
   }

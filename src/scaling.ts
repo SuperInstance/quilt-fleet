@@ -152,7 +152,7 @@ export class Scaler extends EventEmitter<ScalingEvents> {
   ): Promise<ScalingDecision> {
     if (!this.reg) throw new Error('scaler not bound');
     const inst = this.reg.get(instanceId);
-    if (!inst) return this.decide({ action: 'noop', tier: inst?.tierName ?? 'server', reason: 'unknown instance' });
+    if (!inst) return this.decide({ action: 'noop', tier: 'server', reason: 'unknown instance' });
     if (!this.cfg.deprovisioner) {
       return this.decide({ action: 'noop', tier: inst.tierName, reason: 'no deprovisioner' });
     }
@@ -210,7 +210,7 @@ export class Scaler extends EventEmitter<ScalingEvents> {
           reason: `load=${maxLoad.toFixed(2)}>${this.cfg.threshold}`,
           triggeredBy: 'load',
         };
-        this.decide(req);
+        this.decide({ action: 'spawn', ...req });
         await this.spawn(tier, req.reason, undefined, 'load');
         return;
       }
