@@ -36,7 +36,6 @@ export const wsTransport: TransportAdapter = {
     }
 
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const WebSocket = require('ws');
       ws = new WebSocket(url);
       ws.on('open', () => {
@@ -81,10 +80,9 @@ export const wsTransport: TransportAdapter = {
       try {
         const base = instance.endpoint.replace(/^http/, 'ws').replace(/\/$/, '');
         const url = `${base}/ws/cell?sheet=${encodeURIComponent(sheet)}&cell=${encodeURIComponent(cell)}`;
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
         const WebSocket = require('ws');
         const ws = new WebSocket(url);
-        const t = setTimeout(() => { try { ws.close(); } catch {} resolve(null); }, 1_500);
+        const t = setTimeout(() => { try { ws.close(); } catch { /* ignore */ } resolve(null); }, 1_500);
         t.unref?.();
         ws.on('open', () => {
           try { ws.send(JSON.stringify({ op: 'read', sheet, cell })); } catch { /* ignore */ }
@@ -112,10 +110,9 @@ export const wsTransport: TransportAdapter = {
       try {
         const base = instance.endpoint.replace(/^http/, 'ws').replace(/\/$/, '');
         const url = `${base}/ws/cell?sheet=${encodeURIComponent(sheet)}&cell=${encodeURIComponent(cell)}`;
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
         const WebSocket = require('ws');
         const ws = new WebSocket(url);
-        const t = setTimeout(() => { try { ws.close(); } catch {} resolve(false); }, 1_500);
+        const t = setTimeout(() => { try { ws.close(); } catch { /* ignore */ } resolve(false); }, 1_500);
         t.unref?.();
         ws.on('open', () => {
           try { ws.send(JSON.stringify({ op: 'write', sheet, cell, value, version })); } catch { /* ignore */ }

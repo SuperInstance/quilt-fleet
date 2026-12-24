@@ -32,7 +32,6 @@ export const natsTransport: TransportAdapter = {
 
     (async () => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
         const nats = require('nats') as typeof import('nats');
         const codec = nats.StringCodec();
         nc = await nats.connect({ servers: instance.endpoint, timeout: 1_500 });
@@ -66,7 +65,6 @@ export const natsTransport: TransportAdapter = {
 
   async read(instance, sheet, cell) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const nats = require('nats') as typeof import('nats');
       const codec = nats.StringCodec();
       const nc = await nats.connect({ servers: instance.endpoint, timeout: 1_000 });
@@ -84,7 +82,6 @@ export const natsTransport: TransportAdapter = {
 
   async write(instance, sheet, cell, value, version) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const nats = require('nats') as typeof import('nats');
       const codec = nats.StringCodec();
       const nc = await nats.connect({ servers: instance.endpoint, timeout: 1_000 });

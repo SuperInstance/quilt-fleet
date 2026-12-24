@@ -91,14 +91,13 @@ export function createGrpcServer(fleet: FleetManager, opts: { protoPath?: string
       let grpc: any;
       let protoLoader: any;
       try {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
         grpc = require('@grpc/grpc-js');
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
         protoLoader = require('@grpc/proto-loader');
       } catch (e) {
         throw new Error(
           'gRPC server requires @grpc/grpc-js and @grpc/proto-loader. ' +
           'Install them to enable gRPC.',
+          { cause: e },
         );
       }
       const def = protoLoader.loadSync(this.protoPath ?? DEFAULT_PROTO_PATH, {

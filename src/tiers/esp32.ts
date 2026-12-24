@@ -51,13 +51,12 @@ export const esp32Adapter: TierAdapter = {
     // ping the broker to see if the device is online.
     const t0 = Date.now();
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const mqtt = require('mqtt') as typeof import('mqtt');
       const client = mqtt.connect(endpoint, { connectTimeout: 1_500 });
       const ok = await new Promise<boolean>((resolve) => {
         client.once('connect', () => { client.end(true); resolve(true); });
         client.once('error',   () => { client.end(true); resolve(false); });
-        setTimeout(() => { try { client.end(true); } catch {} resolve(false); }, 1_500).unref?.();
+        setTimeout(() => { try { client.end(true); } catch { /* ignore */ } resolve(false); }, 1_500).unref?.();
       });
       return { ok, latencyMs: Date.now() - t0 };
     } catch (e) {
@@ -65,6 +64,7 @@ export const esp32Adapter: TierAdapter = {
     }
   },
 
+  // eslint-disable-next-line require-yield -- a stub: yields nothing
   async *subscribe(endpoint, sheet, cell) {
     // The real implementation would `mqtt.subscribe(...)` and yield
     // messages. STUB yields nothing — production should provide a

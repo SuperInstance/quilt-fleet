@@ -32,7 +32,6 @@ export const mqttTransport: TransportAdapter = {
     }
 
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const mqtt = require('mqtt') as typeof import('mqtt');
       client = mqtt.connect(instance.endpoint, { connectTimeout: 1_500 });
       client.on('connect', () => {
@@ -70,11 +69,10 @@ export const mqttTransport: TransportAdapter = {
     // One-shot MQTT read by subscribing, getting the first message,
     // and unsubscribing. STUB returns null if `mqtt` is not present.
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const mqtt = require('mqtt') as typeof import('mqtt');
       const client = mqtt.connect(instance.endpoint, { connectTimeout: 1_000 });
       return new Promise(resolve => {
-        const t = setTimeout(() => { try { client.end(true); } catch {} resolve(null); }, 1_500);
+        const t = setTimeout(() => { try { client.end(true); } catch { /* ignore */ } resolve(null); }, 1_500);
         t.unref?.();
         client.on('connect', () => {
           try { client.subscribe(`quilt/${instance.name}/${sheet}/${cell}`); } catch { /* ignore */ }
@@ -96,11 +94,10 @@ export const mqttTransport: TransportAdapter = {
 
   async write(instance, sheet, cell, value, version) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const mqtt = require('mqtt') as typeof import('mqtt');
       const client = mqtt.connect(instance.endpoint, { connectTimeout: 1_000 });
       return new Promise(resolve => {
-        const t = setTimeout(() => { try { client.end(true); } catch {} resolve(false); }, 1_500);
+        const t = setTimeout(() => { try { client.end(true); } catch { /* ignore */ } resolve(false); }, 1_500);
         t.unref?.();
         client.on('connect', () => {
           try {

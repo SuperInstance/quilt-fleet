@@ -199,7 +199,6 @@ class BonjourBackend extends EventEmitter<{
     // error and the backend stays inert.
     let Bonjour: any;
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const mod = require('bonjour-service') as any;
       Bonjour = mod.Bonjour ?? mod.default ?? mod;
     } catch (e) {
@@ -347,7 +346,7 @@ class StaticBackend extends EventEmitter<{
   }
 
   private async loadOnce(): Promise<void> {
-    let entries: RegisterInput[] = [];
+    let entries: RegisterInput[];
     if (this.staticConfig.instances) {
       entries = this.staticConfig.instances;
     } else if (this.staticConfig.file) {

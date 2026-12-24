@@ -54,7 +54,6 @@ export const jetsonAdapter: TierAdapter = {
     const wsUrl = endpoint.replace(/^http/, 'ws').replace(/\/$/, '') + '/ws';
     let ws: any;
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const WebSocket = require('ws');
       ws = new WebSocket(wsUrl);
     } catch {
