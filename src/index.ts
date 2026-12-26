@@ -66,7 +66,8 @@ export type { FleetConfig, FleetEvent } from './fleet';
 
 // ─── subsystems ────────────────────────────────────────────────────────────
 export { Registry } from './registry';
-export type { Instance, InstancePatch, Tier as InstanceTier } from './registry';
+export type { Instance, InstancePatch } from './registry';
+export type { Tier as InstanceTier } from './types';
 
 export { Discovery } from './discovery';
 export type { DiscoveryConfig, DiscoveryEvent } from './discovery';
@@ -78,7 +79,7 @@ export { SubscriptionManager } from './subscription';
 export type { Subscription, SubscriptionEvent } from './subscription';
 
 export { QuorumCoordinator } from './quorum';
-export type { QuorumResult, QuorumConfig } from './quorum';
+export type { QuorumRead, QuorumWrite, QuorumStatus, QuorumConfig } from './quorum';
 
 export { MigrationCoordinator } from './migration';
 export type { MigrationPlan, MigrationResult } from './migration';
